@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14 Meses con Dani ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    text-align: center;
+    color: white;
+}
+
+/* INICIO */
+.container {
+    padding: 8vw;
+}
+
+h1 { font-size: 6vw; }
+p { font-size: 4vw; }
+
+.heart {
+    font-size: 15vw;
+    cursor: pointer;
+    animation: latido 1s infinite;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.oculto { display: none; }
+
+/* UNIVERSO */
+.universo {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #000010, #000);
+    display: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+/* ESTRELLAS */
+.estrella {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: parpadeo infinite alternate;
+}
+
+@keyframes parpadeo {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* COMETAS */
+.cometa {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    box-shadow: 0 0 10px white;
+    animation: caer linear;
+}
+
+@keyframes caer {
+    from { transform: translate(0,0); opacity: 1; }
+    to { transform: translate(80vw, 80vw); opacity: 0; }
+}
+
+/* SOL REALISTA */
+.sol {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40vw;
+    height: 40vw;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    
+    background: radial-gradient(circle,
+        #fff200 0%,
+        #ffb300 30%,
+        #ff6a00 60%,
+        rgba(255,120,0,0.4) 75%,
+        rgba(255,120,0,0.1) 100%
+    );
+
+    box-shadow:
+        0 0 40px #ffae00,
+        0 0 80px #ff8000,
+        0 0 120px rgba(255,120,0,0.7);
+
+    animation: pulsar 3s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.08); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* FOTO */
+.foto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22vw;
+    height: 22vw;
+    border-radius: 50%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    border: 2px solid white;
+    z-index: 2;
+}
+
+/* MENSAJE */
+.mensaje {
+    position: absolute;
+    bottom: 10%;
+    width: 100%;
+    font-size: 5vw;
+    animation: flotar 3s infinite;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="inicio">
+    <h1>Feliz 14 meses, mi Dani ❤️</h1>
+      <p>
+        Hoy cumplimos 14 meses juntos ya tan rapido  
+        y aún siento que fue ayer cuando todo empezó
+        nada ha sido facil pero hemos estado el uno para 
+        el otro amo cada dia contigo eres mi vida.  
+        <br><br>
+        Gracias por cada momento, por cada sonrisa,  
+        por estar conmigo siempre e incluso cuando
+        no me entiendes.  
+        <br><br>
+        No eres solo mi novia eres mi todo no podria vivir una vida
+        sin ti mi chispita.  
+        Te amo con todo mi corazón por que tu eres mi corazon❤️ 
+    </p>
+
+    <div class="heart" onclick="mostrarUniverso()">
+        ❤️<br><span style="font-size:4vw;">Toca aquí</span>
+    </div>
+</div>
+
+<div class="universo" id="universo">
+
+    <!-- SOL -->
+    <div class="sol"></div>
+    <img src="dani.jpg" class="foto">
+
+    <div class="mensaje">
+        Dani… tú eres mi sol en medio de todo mi universo ☀️❤️
+    </div>
+
+    <audio id="musica" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+    </audio>
+
+</div>
+
+<script>
+function mostrarUniverso() {
+    document.getElementById("inicio").classList.add("oculto");
+
+    const uni = document.getElementById("universo");
+    uni.style.display = "block";
+
+    document.getElementById("musica").play();
+
+    // estrellas
+    for (let i = 0; i < 200; i++) {
+        let estrella = document.createElement("div");
+        estrella.className = "estrella";
+        estrella.style.top = Math.random() * 100 + "%";
+        estrella.style.left = Math.random() * 100 + "%";
+        uni.appendChild(estrella);
+    }
+
+    // cometas
+    setInterval(() => {
+        let cometa = document.createElement("div");
+        cometa.className = "cometa";
+        cometa.style.top = Math.random() * 50 + "%";
+        cometa.style.left = Math.random() * 50 + "%";
+        uni.appendChild(cometa);
+
+        setTimeout(() => cometa.remove(), 2000);
+    }, 700);
+}
+</script>
+
+</body>
+</html>
